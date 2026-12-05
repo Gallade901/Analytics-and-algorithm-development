@@ -1,0 +1,9 @@
+ArrayTest.ConstructionAndGrowth 1 0.0103271
+ArrayTest.InsertAndRemove 1 0.0080059
+ArrayTest.IndexAndAliasedInsertion 1 0.008387
+ArrayTest.CopyAndMove 1 0.0078928
+ArrayTest.ObjectLifetimeAndMoves 1 0.009145
+ArrayTest.CopyOnlyType 1 0.0081246
+IteratorTest.ForwardReverseAndConst 1 0.0077485
+IteratorTest.EmptyAndSingleElement 1 0.0075697
+---

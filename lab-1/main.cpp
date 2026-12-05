@@ -13,7 +13,7 @@
 #include <windows.h>
 #endif
 
-// Правитель Египта — клон игры Хаммурапи.
+// Правитель Египта - клон игры Хаммурапи.
 const char* SAVE_FILE = "save.txt";
 constexpr int YEARS = 10;
 constexpr int FOOD_PER_PERSON = 20;
@@ -23,25 +23,25 @@ constexpr double SEED_PER_ACRE = 0.5;
 struct GameState {
     int year = 1;
     int population = 100;
-    double wheat = 2800;
+    double wheat = 2800; //бушели пшеницы
     int land = 1000;
     int landPrice = 0;
 
     // Результаты предыдущего года для доклада советника.
-    int starved = 0;
-    int arrived = 0;
-    int yield = 0;
-    int harvest = 0;
-    int rats = 0;
-    bool plague = false;
+    int starved = 0; // Количество умерших от голода
+    int arrived = 0; // Количество прибывших в город
+    int yield = 0; // Урожайность (бушели на акр)
+    int harvest = 0; // Собранный урожай (бушели)
+    int rats = 0; // Количество сожранных крысами бушелей
+    bool plague = false; // Наличие чумы
 
     // Сумма годовых процентов умерших от голода для итоговой оценки.
     double starvationPercentSum = 0;
 };
 
 int randomInt(int low, int high) {
-    static std::mt19937 generator(std::random_device{}());
-    return std::uniform_int_distribution<int>(low, high)(generator);
+    static std::mt19937 generator(std::random_device{}()); // mt19937 генератор. random_device{}() случайное значение обычно от ОС
+    return std::uniform_int_distribution<int>(low, high)(generator); //распределение чисел от low до high
 }
 
 // Читает целое число в заданных пределах. false означает конец ввода.
@@ -53,9 +53,9 @@ bool readNumber(const std::string& prompt, int low, int high, int& value) {
         if (!std::getline(std::cin, line)) {
             return false;
         }
-        std::istringstream input(line);
+        std::istringstream input(line); // Создаем поток из строки
         int number;
-        char extra;
+        char extra; // Проверка на лишние символы после числа 12abc
         if ((input >> number) && !(input >> extra)
                 && number >= low && number <= high) {
             value = number;
@@ -68,22 +68,22 @@ bool readNumber(const std::string& prompt, int low, int high, int& value) {
 }
 
 bool saveGame(const GameState& game) {
-    std::ofstream file(SAVE_FILE);
-    if (!file) return false;
-    file << std::setprecision(17)
+    std::ofstream file(SAVE_FILE); //Поток записи в файл, по умолячанию std::ios::trunc, обрезает файл до нуля
+    if (!file) return false; // Не удалось открыть файл для записи
+    file << std::setprecision(17) // Точность до 17 знаков
          << game.year << ' ' << game.population << ' ' << game.wheat << ' '
          << game.land << ' ' << game.landPrice << '\n'
          << game.starved << ' ' << game.arrived << ' ' << game.yield << ' '
          << game.harvest << ' ' << game.rats << ' ' << game.plague << '\n'
          << game.starvationPercentSum << '\n';
-    file.close();
-    return !file.fail();
+    file.close(); // Вызовет запись данных в файл и закроет поток
+    return !file.fail(); // Проверка на ошибки записи
 }
 
 bool loadGame(GameState& game) {
-    std::ifstream file(SAVE_FILE);
+    std::ifstream file(SAVE_FILE); //Поток чтения из файла
     GameState saved;
-    if (!(file >> saved.year >> saved.population >> saved.wheat
+    if (!(file >> saved.year >> saved.population >> saved.wheat // Читаем поля
           >> saved.land >> saved.landPrice >> saved.starved >> saved.arrived
           >> saved.yield >> saved.harvest >> saved.rats >> saved.plague
           >> saved.starvationPercentSum)) {
@@ -155,30 +155,30 @@ bool readDecisions(const GameState& game, GameState& next, int& food, int& plant
 
 // Возвращает false при досрочном поражении.
 bool finishYear(GameState& game, int food, int planted) {
-    // 1. Урожай и потери от крыс.
+    // Урожай и потери от крыс.
     game.yield = randomInt(1, 6);
     game.harvest = planted * game.yield;
     game.wheat += game.harvest;
-    game.rats = randomInt(0, static_cast<int>(0.07 * game.wheat));
+    game.rats = randomInt(0, static_cast<int>(0.07 * game.wheat)); // Крысы после урожая
     game.wheat -= game.rats;
 
-    // 2. Голод. Процент считается от населения до голода.
+    // Голод. Процент считается от населения до голода.
     int oldPopulation = game.population;
     game.starved = std::max(0, oldPopulation - food / FOOD_PER_PERSON);
     game.population -= game.starved;
     game.starvationPercentSum += 100.0 * game.starved / oldPopulation;
     game.arrived = 0;
     game.plague = false;
-    if (100LL * game.starved > 45LL * oldPopulation || game.population == 0) {
+    if (100LL * game.starved > 45LL * oldPopulation || game.population == 0) { //Long long на всякий случац
         std::cout << "\nОт голода умерли " << game.starved << " из "
                   << oldPopulation << " жителей. Ты лишился власти!\n";
         return false;
     }
 
-    // 3. Прибытие новых жителей по формуле задания.
+    // Прибытие новых жителей по формуле задания.
     double immigrants = game.starved / 2.0
         + (5 - game.yield) * game.wheat / 600.0 + 1;
-    game.arrived = static_cast<int>(std::clamp(immigrants, 0.0, 50.0));
+    game.arrived = static_cast<int>(std::clamp(immigrants, 0.0, 50.0)); // Ограничение 0, 50 иначе immigrants чел.
     game.population += game.arrived;
 
     // 4. Чума с вероятностью 15%. Целочисленное деление округляет вниз.
@@ -223,8 +223,8 @@ void saveAndExit(const GameState& game) {
 
 int main() {
 #ifdef _WIN32
-    SetConsoleOutputCP(CP_UTF8);
-    SetConsoleCP(CP_UTF8);
+    SetConsoleOutputCP(CP_UTF8); // Отображение русских букв в консоли Windows. Установка кодировки
+    SetConsoleCP(CP_UTF8); 
 #endif
     std::cout << "=== Правитель Египта ===\n";
     GameState game;
@@ -235,7 +235,7 @@ int main() {
                         1, 2, choice)) return 0;
         if (choice == 1) game = saved;
     } else {
-        std::ifstream file(SAVE_FILE);
+        std::ifstream file(SAVE_FILE); //Поток чтения из файла  
         if (file) std::cerr << "Сохранение повреждено. Начинается новая игра.\n";
     }
     if (game.landPrice == 0) game.landPrice = randomInt(17, 26);
@@ -268,6 +268,6 @@ int main() {
               << "Урожай: " << game.harvest << " бушелей, по " << game.yield
               << " с акра. Крысы уничтожили: " << game.rats << " бушелей.\n";
     finalScore(game);
-    std::remove(SAVE_FILE);
+    std::remove(SAVE_FILE); // Удаляем файлс с сохранением
     return 0;
 }

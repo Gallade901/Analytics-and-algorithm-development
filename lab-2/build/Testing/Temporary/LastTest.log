@@ -1,0 +1,219 @@
+Start testing: Dec 05 12:43 RTZ 2 (çèìà)
+----------------------------------------------------------
+1/8 Testing: ArrayTest.ConstructionAndGrowth
+1/8 Test: ArrayTest.ConstructionAndGrowth
+Command: "C:/Users/MSI/Desktop/reports/Algorithms/lab-2/build/array_tests.exe" "--gtest_filter=ArrayTest.ConstructionAndGrowth" "--gtest_also_run_disabled_tests"
+Directory: C:/Users/MSI/Desktop/reports/Algorithms/lab-2/build
+"ArrayTest.ConstructionAndGrowth" start time: Dec 05 12:43 RTZ 2 (çèìà)
+Output:
+----------------------------------------------------------
+Running main() from C:\Users\MSI\Desktop\reports\Algorithms\lab-2\googletest-1.15.2\googletest\src\gtest_main.cc
+Note: Google Test filter = ArrayTest.ConstructionAndGrowth
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ArrayTest
+[ RUN      ] ArrayTest.ConstructionAndGrowth
+[       OK ] ArrayTest.ConstructionAndGrowth (0 ms)
+[----------] 1 test from ArrayTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"ArrayTest.ConstructionAndGrowth" end time: Dec 05 12:43 RTZ 2 (çèìà)
+"ArrayTest.ConstructionAndGrowth" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/8 Testing: ArrayTest.InsertAndRemove
+2/8 Test: ArrayTest.InsertAndRemove
+Command: "C:/Users/MSI/Desktop/reports/Algorithms/lab-2/build/array_tests.exe" "--gtest_filter=ArrayTest.InsertAndRemove" "--gtest_also_run_disabled_tests"
+Directory: C:/Users/MSI/Desktop/reports/Algorithms/lab-2/build
+"ArrayTest.InsertAndRemove" start time: Dec 05 12:43 RTZ 2 (çèìà)
+Output:
+----------------------------------------------------------
+Running main() from C:\Users\MSI\Desktop\reports\Algorithms\lab-2\googletest-1.15.2\googletest\src\gtest_main.cc
+Note: Google Test filter = ArrayTest.InsertAndRemove
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ArrayTest
+[ RUN      ] ArrayTest.InsertAndRemove
+[       OK ] ArrayTest.InsertAndRemove (0 ms)
+[----------] 1 test from ArrayTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"ArrayTest.InsertAndRemove" end time: Dec 05 12:43 RTZ 2 (çèìà)
+"ArrayTest.InsertAndRemove" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/8 Testing: ArrayTest.IndexAndAliasedInsertion
+3/8 Test: ArrayTest.IndexAndAliasedInsertion
+Command: "C:/Users/MSI/Desktop/reports/Algorithms/lab-2/build/array_tests.exe" "--gtest_filter=ArrayTest.IndexAndAliasedInsertion" "--gtest_also_run_disabled_tests"
+Directory: C:/Users/MSI/Desktop/reports/Algorithms/lab-2/build
+"ArrayTest.IndexAndAliasedInsertion" start time: Dec 05 12:43 RTZ 2 (çèìà)
+Output:
+----------------------------------------------------------
+Running main() from C:\Users\MSI\Desktop\reports\Algorithms\lab-2\googletest-1.15.2\googletest\src\gtest_main.cc
+Note: Google Test filter = ArrayTest.IndexAndAliasedInsertion
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ArrayTest
+[ RUN      ] ArrayTest.IndexAndAliasedInsertion
+[       OK ] ArrayTest.IndexAndAliasedInsertion (0 ms)
+[----------] 1 test from ArrayTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"ArrayTest.IndexAndAliasedInsertion" end time: Dec 05 12:43 RTZ 2 (çèìà)
+"ArrayTest.IndexAndAliasedInsertion" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/8 Testing: ArrayTest.CopyAndMove
+4/8 Test: ArrayTest.CopyAndMove
+Command: "C:/Users/MSI/Desktop/reports/Algorithms/lab-2/build/array_tests.exe" "--gtest_filter=ArrayTest.CopyAndMove" "--gtest_also_run_disabled_tests"
+Directory: C:/Users/MSI/Desktop/reports/Algorithms/lab-2/build
+"ArrayTest.CopyAndMove" start time: Dec 05 12:43 RTZ 2 (çèìà)
+Output:
+----------------------------------------------------------
+Running main() from C:\Users\MSI\Desktop\reports\Algorithms\lab-2\googletest-1.15.2\googletest\src\gtest_main.cc
+Note: Google Test filter = ArrayTest.CopyAndMove
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ArrayTest
+[ RUN      ] ArrayTest.CopyAndMove
+[       OK ] ArrayTest.CopyAndMove (0 ms)
+[----------] 1 test from ArrayTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"ArrayTest.CopyAndMove" end time: Dec 05 12:43 RTZ 2 (çèìà)
+"ArrayTest.CopyAndMove" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/8 Testing: ArrayTest.ObjectLifetimeAndMoves
+5/8 Test: ArrayTest.ObjectLifetimeAndMoves
+Command: "C:/Users/MSI/Desktop/reports/Algorithms/lab-2/build/array_tests.exe" "--gtest_filter=ArrayTest.ObjectLifetimeAndMoves" "--gtest_also_run_disabled_tests"
+Directory: C:/Users/MSI/Desktop/reports/Algorithms/lab-2/build
+"ArrayTest.ObjectLifetimeAndMoves" start time: Dec 05 12:43 RTZ 2 (çèìà)
+Output:
+----------------------------------------------------------
+Running main() from C:\Users\MSI\Desktop\reports\Algorithms\lab-2\googletest-1.15.2\googletest\src\gtest_main.cc
+Note: Google Test filter = ArrayTest.ObjectLifetimeAndMoves
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ArrayTest
+[ RUN      ] ArrayTest.ObjectLifetimeAndMoves
+[       OK ] ArrayTest.ObjectLifetimeAndMoves (0 ms)
+[----------] 1 test from ArrayTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"ArrayTest.ObjectLifetimeAndMoves" end time: Dec 05 12:43 RTZ 2 (çèìà)
+"ArrayTest.ObjectLifetimeAndMoves" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/8 Testing: ArrayTest.CopyOnlyType
+6/8 Test: ArrayTest.CopyOnlyType
+Command: "C:/Users/MSI/Desktop/reports/Algorithms/lab-2/build/array_tests.exe" "--gtest_filter=ArrayTest.CopyOnlyType" "--gtest_also_run_disabled_tests"
+Directory: C:/Users/MSI/Desktop/reports/Algorithms/lab-2/build
+"ArrayTest.CopyOnlyType" start time: Dec 05 12:43 RTZ 2 (çèìà)
+Output:
+----------------------------------------------------------
+Running main() from C:\Users\MSI\Desktop\reports\Algorithms\lab-2\googletest-1.15.2\googletest\src\gtest_main.cc
+Note: Google Test filter = ArrayTest.CopyOnlyType
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ArrayTest
+[ RUN      ] ArrayTest.CopyOnlyType
+[       OK ] ArrayTest.CopyOnlyType (0 ms)
+[----------] 1 test from ArrayTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"ArrayTest.CopyOnlyType" end time: Dec 05 12:43 RTZ 2 (çèìà)
+"ArrayTest.CopyOnlyType" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/8 Testing: IteratorTest.ForwardReverseAndConst
+7/8 Test: IteratorTest.ForwardReverseAndConst
+Command: "C:/Users/MSI/Desktop/reports/Algorithms/lab-2/build/array_tests.exe" "--gtest_filter=IteratorTest.ForwardReverseAndConst" "--gtest_also_run_disabled_tests"
+Directory: C:/Users/MSI/Desktop/reports/Algorithms/lab-2/build
+"IteratorTest.ForwardReverseAndConst" start time: Dec 05 12:43 RTZ 2 (çèìà)
+Output:
+----------------------------------------------------------
+Running main() from C:\Users\MSI\Desktop\reports\Algorithms\lab-2\googletest-1.15.2\googletest\src\gtest_main.cc
+Note: Google Test filter = IteratorTest.ForwardReverseAndConst
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from IteratorTest
+[ RUN      ] IteratorTest.ForwardReverseAndConst
+[       OK ] IteratorTest.ForwardReverseAndConst (0 ms)
+[----------] 1 test from IteratorTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"IteratorTest.ForwardReverseAndConst" end time: Dec 05 12:43 RTZ 2 (çèìà)
+"IteratorTest.ForwardReverseAndConst" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/8 Testing: IteratorTest.EmptyAndSingleElement
+8/8 Test: IteratorTest.EmptyAndSingleElement
+Command: "C:/Users/MSI/Desktop/reports/Algorithms/lab-2/build/array_tests.exe" "--gtest_filter=IteratorTest.EmptyAndSingleElement" "--gtest_also_run_disabled_tests"
+Directory: C:/Users/MSI/Desktop/reports/Algorithms/lab-2/build
+"IteratorTest.EmptyAndSingleElement" start time: Dec 05 12:43 RTZ 2 (çèìà)
+Output:
+----------------------------------------------------------
+Running main() from C:\Users\MSI\Desktop\reports\Algorithms\lab-2\googletest-1.15.2\googletest\src\gtest_main.cc
+Note: Google Test filter = IteratorTest.EmptyAndSingleElement
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from IteratorTest
+[ RUN      ] IteratorTest.EmptyAndSingleElement
+[       OK ] IteratorTest.EmptyAndSingleElement (0 ms)
+[----------] 1 test from IteratorTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"IteratorTest.EmptyAndSingleElement" end time: Dec 05 12:43 RTZ 2 (çèìà)
+"IteratorTest.EmptyAndSingleElement" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 05 12:43 RTZ 2 (çèìà)

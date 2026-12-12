@@ -24,7 +24,7 @@ void expectMatchesStdSort(std::vector<int> values) {
     EXPECT_EQ(values, expected);
 }
 
-TEST(QuickSort, EmptyAndSingleElementRanges) {
+TEST(QuickSort, EmptyAndSingleElementRanges) { //пустые и с одним элементом диапазоны
     int data[] = {7, 9};
     int comparisons = 0;
     auto comp = [&comparisons](const int& a, const int& b) {
@@ -41,15 +41,15 @@ TEST(QuickSort, EmptyAndSingleElementRanges) {
     EXPECT_EQ(data[1], 9);
 }
 
-TEST(QuickSort, TwoElements) {
+TEST(QuickSort, TwoElements) { // два элемента
     expectMatchesStdSort({1, 2});
     expectMatchesStdSort({2, 1});
     expectMatchesStdSort({1, 1});
 }
 
-TEST(QuickSort, SortsOnlyTheRequestedSubrange) {
+TEST(QuickSort, SortsOnlyTheRequestedSubrange) { // сортируем только запрошенный поддиапазон
     std::vector<int> values(100);
-    std::iota(values.rbegin(), values.rend(), -50);
+    std::iota(values.rbegin(), values.rend(), -50); // 49 ... -50
     auto expected = values;
     std::sort(expected.begin() + 3, expected.end() - 2);
 
@@ -58,9 +58,9 @@ TEST(QuickSort, SortsOnlyTheRequestedSubrange) {
     EXPECT_EQ(values, expected);
 }
 
-TEST(QuickSort, SortedReverseAndAllEqualInputs) {
+TEST(QuickSort, SortedReverseAndAllEqualInputs) { // отсортированный, обратный и одинаковые данные 
     std::vector<int> values(4096);
-    std::iota(values.begin(), values.end(), -2048);
+    std::iota(values.begin(), values.end(), -2048); // -2048 ... 2047
     expectMatchesStdSort(values);
 
     const auto expected = values;
@@ -71,13 +71,13 @@ TEST(QuickSort, SortedReverseAndAllEqualInputs) {
         return a < b;
     });
     EXPECT_EQ(values, expected);
-    EXPECT_LT(comparisons, values.size() * 32);
+    EXPECT_LT(comparisons, values.size() * 12); // сравнение < N log(N) 
 
-    std::fill(values.begin(), values.end(), 8);
+    std::fill(values.begin(), values.end(), 8); // одинаковые 
     expectMatchesStdSort(values);
 }
 
-TEST(QuickSort, DuplicatesAndExtremeIntegerValues) {
+TEST(QuickSort, DuplicatesAndExtremeIntegerValues) { // дубликаты и экстремальные значения int
     const int keys[] = {std::numeric_limits<int>::max(), 0, -4,
                         std::numeric_limits<int>::min(), 3};
     std::vector<int> values(1024);
@@ -85,22 +85,22 @@ TEST(QuickSort, DuplicatesAndExtremeIntegerValues) {
     expectMatchesStdSort(values);
 }
 
-TEST(QuickSort, RandomInputsAcrossInsertionCutoff) {
+TEST(QuickSort, RandomInputsAcrossInsertionCutoff) { // рандомные данные 
     std::mt19937 engine(9823);
     std::uniform_int_distribution<int> value(-1000, 1000);
     const auto cutoff = quicksort_detail::insertionCutoff;
-    for (std::ptrdiff_t size : {cutoff - 1, cutoff, cutoff + 1, cutoff * 2,
+    for (std::ptrdiff_t size : {cutoff - 1, cutoff, cutoff + 1, cutoff * 2,// перебираем размеры массива относительно cutoff
                                std::ptrdiff_t{100}, std::ptrdiff_t{4096}}) {
         SCOPED_TRACE(size);
         std::vector<int> values(size);
-        for (int repeat = 0; repeat < 10; ++repeat) {
+        for (int repeat = 0; repeat < 10; ++repeat) { // случайные данные 10 раз
             std::generate(values.begin(), values.end(), [&] { return value(engine); });
             expectMatchesStdSort(values);
         }
     }
 }
 
-TEST(QuickSort, OrganPipeInput) {
+TEST(QuickSort, OrganPipeInput) { // входные данные в виде горы 1234...4321
     std::vector<int> values(16384);
     auto mid = values.begin() + values.size() / 2;
     std::iota(values.begin(), mid, 0);
@@ -108,7 +108,7 @@ TEST(QuickSort, OrganPipeInput) {
     expectMatchesStdSort(values);
 }
 
-TEST(QuickSort, DescendingOrderForFloatingPointValues) {
+TEST(QuickSort, DescendingOrderForFloatingPointValues) { // вещественные числа в порядке убывания
     std::vector<double> values;
     for (int i = 0; i < 128; ++i) values.push_back(((i * 13) % 31 - 15) / 4.0);
     const std::greater<double> comp;
@@ -120,7 +120,7 @@ TEST(QuickSort, DescendingOrderForFloatingPointValues) {
     EXPECT_EQ(values, expected);
 }
 
-TEST(QuickSort, SortsStrings) {
+TEST(QuickSort, SortsStrings) { // строки
     const std::string words[] = {"z", "long string that exceeds the small-string buffer",
                                  "", "abc", "ab", "a", "ABC"};
     std::vector<std::string> values;
@@ -146,22 +146,22 @@ struct RecordKeys {
     }
 };
 
-TEST(QuickSort, PreservesDistinctRecordsWithEquivalentKeys) {
+TEST(QuickSort, PreservesDistinctRecordsWithEquivalentKeys) { // записи с одинаковыми ключами
     std::vector<Record> values;
     for (int i = 0; i < 120; ++i) values.push_back({i % 7, std::to_string(i)});
     const auto original = values;
     const RecordKeys comp{true};
 
-    ::sort(values.data(), values.data() + values.size(), comp);
+    ::sort(values.data(), values.data() + values.size(), comp); // сортировка по убыванию ключа
 
-    EXPECT_TRUE(std::is_sorted(values.begin(), values.end(), comp));
-    EXPECT_TRUE(std::is_permutation(values.begin(), values.end(), original.begin(),
+    EXPECT_TRUE(std::is_sorted(values.begin(), values.end(), comp)); // 
+    EXPECT_TRUE(std::is_permutation(values.begin(), values.end(), original.begin(), // проверка сохранности элементов
                                    [](const Record& a, const Record& b) {
                                        return a.key == b.key && a.label == b.label;
                                    }));
 }
 
-TEST(QuickSort, SupportsMoveOnlyElementsInBothAlgorithms) {
+TEST(QuickSort, SupportsMoveOnlyElementsInBothAlgorithms) { // поддержка move элементов 
     constexpr int cutoff = static_cast<int>(quicksort_detail::insertionCutoff);
     for (const int size : {cutoff, 4 * cutoff}) {
         SCOPED_TRACE(size);

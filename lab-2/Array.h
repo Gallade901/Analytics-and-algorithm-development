@@ -213,7 +213,7 @@ public:
         return data_[index];
     }
 
-    T& operator[](int index) { // доступ к элементу массива
+    T& operator[](int index) { 
         assert(index >= 0 && index < size_);
         return data_[index];
     }
